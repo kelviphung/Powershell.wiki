@@ -11,7 +11,7 @@ Get-LocalUser | Where-Object {$_.Name -eq "Administrator"} | ForEach-Object {
 }`
 # Identity Computer as such format AACVP 
 ## Check type asset 
-``Function check_type
+`Function check_type
 {
     $type = $false
     if(Get-WmiObject -Class win32_systemenclosure | 
@@ -23,13 +23,13 @@ Get-LocalUser | Where-Object {$_.Name -eq "Administrator"} | ForEach-Object {
         {
         return "DW"
         }}
-$c_host=check_type``
+$c_host=check_type`
 # Check serial number if great than 6 charter get last 6 charter, if serinumber empty input into "" 
-``$SerialNumber = (Get-WmiObject -class win32_bios).SerialNumber``
+`$SerialNumber = (Get-WmiObject -class win32_bios).SerialNumber`
 # get os ver
-``$os= [System.Environment]::OSVersion.Version.Major``
+`$os= [System.Environment]::OSVersion.Version.Major`
 # Input location
-``$Title = "Asset location"
+`$Title = "Asset location"
 $Message = "Select from the list below your asset location?"
 
 $VP = New-Object System.Management.Automation.Host.ChoiceDescription "&Vĩnh Phúc"
@@ -44,10 +44,10 @@ Switch($result)
    0 {  $l_host= "APAVP" }
    1 { $l_host= "APAVN" }
 }
-$l_host``
+$l_host`
 # string new host name
-``$n_host= $c_host+$os+$l_host+$SerialNumber.Substring($SerialNumber.Length -6)``
+`$n_host= $c_host+$os+$l_host+$SerialNumber.Substring($SerialNumber.Length -6)`
 $n_host=[string]$n_host
 # Join Computer to Domain.
-``$old_host=hostname
-Add-Computer -DomainName aac.com -ComputerName $old_host -NewName $n_host -Restart``
+`$old_host=hostname
+Add-Computer -DomainName aac.com -ComputerName $old_host -NewName $n_host -Restart`
