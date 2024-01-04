@@ -24,7 +24,7 @@ Get-LocalUser | Where-Object {$_.Name -eq "Administrator"} | ForEach-Object {
         return "DW"
         }}
 $c_host=check_type``
-# Check serial number if great than 6 charter get last 6 charter, if serinumber empty input into "" 
+# Check serial number if great than 6 charter get last 6 charter, if serialnumber is empty input into "" 
 ``$SerialNumber = (Get-WmiObject -class win32_bios).SerialNumber``
 # Get os ver
 ``$os= [System.Environment]::OSVersion.Version.Major``
