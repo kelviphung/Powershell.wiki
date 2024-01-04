@@ -10,7 +10,7 @@ Get-LocalUser | Where-Object {$_.Name -eq "Administrator"} | ForEach-Object {
     }
 }`
 # Identity Computer as such format AACVP 
-Function check_type
+``Function check_type
 {
     $type = $false
     if(Get-WmiObject -Class win32_systemenclosure | 
@@ -22,7 +22,7 @@ Function check_type
         {
         return "DW"
         }}
-$c_host=check_type
+$c_host=check_type``
 # Check serial number if great than 6 charter get last 6 charter, if serinumber empty input into "" 
 $SerialNumber = (Get-WmiObject -class win32_bios).SerialNumber
 # get os ver
