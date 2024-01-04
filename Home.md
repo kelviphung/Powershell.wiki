@@ -26,7 +26,7 @@ Get-LocalUser | Where-Object {$_.Name -eq "Administrator"} | ForEach-Object {
 $c_host=check_type``
 # Check serial number if great than 6 charter get last 6 charter, if serinumber empty input into "" 
 ``$SerialNumber = (Get-WmiObject -class win32_bios).SerialNumber``
-# get os ver
+# Get os ver
 ``$os= [System.Environment]::OSVersion.Version.Major``
 # Input location
 ``$Title = "Asset location"``
