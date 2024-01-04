@@ -29,7 +29,7 @@ $c_host=check_type`
 # get os ver
 `$os= [System.Environment]::OSVersion.Version.Major`
 # Input location
-$Title = "Asset location"
+`$Title = "Asset location"
 $Message = "Select from the list below your asset location?"
 
 $VP = New-Object System.Management.Automation.Host.ChoiceDescription "&Vĩnh Phúc"
@@ -44,7 +44,7 @@ Switch($result)
    0 {  $l_host= "APAVP" }
    1 { $l_host= "APAVN" }
 }
-$l_host
+$l_host`
 # string new host name
 `$n_host= $c_host+$os+$l_host+$SerialNumber.Substring($SerialNumber.Length -6)`
 $n_host=[string]$n_host
