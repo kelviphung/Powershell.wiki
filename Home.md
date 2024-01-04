@@ -1,6 +1,6 @@
 # The script create by Kelvin Phung from AAC to work . When copying or using for personal purposes, please cite the author's copyright.
 # Active account administrator and set password  
-$pwd = Read-Host " Input your password in here"  -AsSecureString
+`$pwd = Read-Host " Input your password in here"  -AsSecureString
 Get-LocalUser | Where-Object {$_.Name -eq "Administrator"} | ForEach-Object {
     if ($_.Enabled -eq $true) {
     Write-Output " Local Administrator account already exists."
@@ -8,7 +8,7 @@ Get-LocalUser | Where-Object {$_.Name -eq "Administrator"} | ForEach-Object {
     $_ | Enable-LocalUser
     $_ | Set-LocalUser -Password $pwd
     }
-}
+}`
 # Identity Computer as such format AACVP 
 Function check_type
 {
