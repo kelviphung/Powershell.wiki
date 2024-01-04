@@ -1,6 +1,6 @@
-# The script is written by Phung Hoa for to work. When copying or using for personal purposes, please cite the author's copyright.
-# Active account administrator and setpassword  
-$pwd = Read-Host " Input your password in here"  -AsSecureString
+1. # The script is written by Phung Hoa for to work. When copying or using for personal purposes, please cite the author's copyright.
+1. # Active account administrator and setpassword  
+`$pwd = Read-Host " Input your password in here"  -AsSecureString
 Get-LocalUser | Where-Object {$_.Name -eq "Administrator"} | ForEach-Object {
     if ($_.Enabled -eq $true) {
     Write-Output " Local Administrator account already exists."
